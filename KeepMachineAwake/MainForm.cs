@@ -13,7 +13,7 @@ public sealed partial class MainForm : Form
         _appState = new();
     }
 
-    private void TrayIconCmExit_Click(object sender, EventArgs e) => Close();
+    private void TrayIconExit_Click(object sender, EventArgs e) => Close();
 
     private void MainForm_Load(object sender, EventArgs e)
     {
@@ -25,8 +25,8 @@ public sealed partial class MainForm : Form
     {
         private readonly Dictionary<bool, Icon> _trayIcons = new()
         {
-            [true] = new(new MemoryStream(Properties.Resources.eyes_open)),
-            [false] = new(new MemoryStream(Properties.Resources.eyes_closed)),
+            [true] = Properties.Resources.eyes_open,
+            [false] = Properties.Resources.eyes_closed,
         };
 
         private bool Active { get; set; }

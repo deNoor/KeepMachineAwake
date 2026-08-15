@@ -61,22 +61,22 @@ namespace KeepMachineAwake.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
+        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
-        internal static byte[] eyes_closed {
+        internal static System.Drawing.Icon eyes_closed {
             get {
                 object obj = ResourceManager.GetObject("eyes-closed", resourceCulture);
-                return ((byte[])(obj));
+                return ((System.Drawing.Icon)(obj));
             }
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
+        ///   Looks up a localized resource of type System.Drawing.Icon similar to (Icon).
         /// </summary>
-        internal static byte[] eyes_open {
+        internal static System.Drawing.Icon eyes_open {
             get {
                 object obj = ResourceManager.GetObject("eyes-open", resourceCulture);
-                return ((byte[])(obj));
+                return ((System.Drawing.Icon)(obj));
             }
         }
     }

@@ -6,14 +6,12 @@ on:
       - '[0-9]+.[0-9]+.[0-9]+'
 
 env:
-  DOTNET_SDK_VERSION: '10'
-  PROJECT_NAME: KeepMachineAwake
-  OUTPUT_ROOT: './output'
+  OUTPUT_ROOT: ./output
   VERSION: ${{github.ref_name}}
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     concurrency:
       group: release-${{ github.ref_name }}
       cancel-in-progress: false
@@ -21,35 +19,42 @@ jobs:
       contents: write
     strategy:
       matrix:
-        self_contained: [true, false]
+        target: [net, fw]
         include:
-          - self_contained: true
-            output_subdir: win64-self-contained
-          - self_contained: false
-            output_subdir: win64-framework-dependent
-    name: publish ${{matrix.output_subdir}}
+          - target: net
+            publish_single_file: true
+            project_name: KeepMachineAwake
+          - target: fw
+            publish_single_file: false
+            project_name: KeepMachineAwakeFw
+    name: publish ${{matrix.project_name}}
     steps:
       - name: checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: install SDK
-        uses: actions/setup-dotnet@v5
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: ${{env.DOTNET_SDK_VERSION}}
+          dotnet-version: latest
       - name: dotnet publish
         run: >-
-          dotnet publish ./${{env.PROJECT_NAME}}
+          dotnet publish ./${{matrix.project_name}}
           --configuration Release
           --runtime win-x64
           --property:EnableWindowsTargeting=true
-          --property:PublishSingleFile=true
-          --property:PublishSelfContained=${{matrix.self_contained}}
+          --property:PublishSingleFile=${{matrix.publish_single_file}}
+          --property:PublishSelfContained=false
           --property:Version=${{env.VERSION}}
-          --output ${{env.OUTPUT_ROOT}}/${{matrix.output_subdir}}-${{env.VERSION}}
+          --output ${{env.OUTPUT_ROOT}}/${{matrix.project_name}}-${{env.VERSION}}
       - name: zip
         run: | 
-          cd ${{env.OUTPUT_ROOT}}
-          for i in ./*/; do zip -r "${i%/}.zip" "$i"; done
+          Set-Location -Path "${{env.OUTPUT_ROOT}}"
+          $folders = Get-ChildItem -Directory
+          foreach ($folder in $folders) {
+              $source = "$($folder.Name)"
+              $destination = "$($folder.Name).zip"
+              Compress-Archive -Path $source -DestinationPath $destination -Force
+          }
       - name: upload
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{env.OUTPUT_ROOT}}/*.zip

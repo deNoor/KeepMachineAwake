@@ -33,7 +33,7 @@ namespace KeepMachineAwake
             TrayIcon = new NotifyIcon(components);
             TrayIconContextMenu = new ContextMenuStrip(components);
             TrayIconActive = new ToolStripMenuItem();
-            toolStripSeparator1 = new ToolStripSeparator();
+            TrayIconSeparator = new ToolStripSeparator();
             TrayIconExit = new ToolStripMenuItem();
             TrayIconContextMenu.SuspendLayout();
             SuspendLayout();
@@ -47,7 +47,7 @@ namespace KeepMachineAwake
             // 
             // TrayIconContextMenu
             // 
-            TrayIconContextMenu.Items.AddRange(new ToolStripItem[] { TrayIconActive, toolStripSeparator1, TrayIconExit });
+            TrayIconContextMenu.Items.AddRange(new ToolStripItem[] { TrayIconActive, TrayIconSeparator, TrayIconExit });
             TrayIconContextMenu.Name = "TrayIconContextMenu";
             TrayIconContextMenu.Size = new Size(108, 54);
             // 
@@ -58,17 +58,17 @@ namespace KeepMachineAwake
             TrayIconActive.Text = "Active";
             TrayIconActive.Click += TrayIconActive_Click;
             // 
-            // toolStripSeparator1
+            // TrayIconSeparator
             // 
-            toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(104, 6);
+            TrayIconSeparator.Name = "TrayIconSeparator";
+            TrayIconSeparator.Size = new Size(104, 6);
             // 
             // TrayIconExit
             // 
             TrayIconExit.Name = "TrayIconExit";
             TrayIconExit.Size = new Size(107, 22);
             TrayIconExit.Text = "Exit";
-            TrayIconExit.Click += TrayIconCmExit_Click;
+            TrayIconExit.Click += TrayIconExit_Click;
             // 
             // MainForm
             // 
@@ -90,6 +90,6 @@ namespace KeepMachineAwake
         private ContextMenuStrip TrayIconContextMenu;
         private ToolStripMenuItem TrayIconExit;
         private ToolStripMenuItem TrayIconActive;
-        private ToolStripSeparator toolStripSeparator1;
+        private ToolStripSeparator TrayIconSeparator;
     }
 }

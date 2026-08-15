@@ -15,5 +15,5 @@ It does not consume CPU resources, only sets [ThreadExecutionState](https://lear
 ### Download
 
 Available from [Releases](https://github.com/deNoor/KeepMachineAwake/releases/latest):
-- _Framework-dependent_ version: Choose this if you prefer to have the .NET Desktop Runtime installed (it will redirect you to the download page if you don't have the required version).
-- _Self-contained_ version: Choose this if you don't want to install the .NET Desktop Runtime, but note that the file size is noticeably larger.
+- _KeepMachineAwake_: Uses modern .NET but requires the .NET Desktop Runtime to be installed, it will redirect you to the download page if needed.
+- _KeepMachineAwakeFw_: Uses .NET Framework 4.8, which comes preinstalled with Windows.
