@@ -1,5 +1,4 @@
-﻿using Windows.Win32;
-using Windows.Win32.System.Power;
+﻿using System.Runtime.InteropServices;
 
 namespace KeepMachineAwakeFw;
 
@@ -25,8 +24,8 @@ public partial class MainForm : Form
     {
         private readonly Dictionary<bool, Icon> _trayIcons = new()
         {
-            [true] = Properties.Resources.eyes_open,
-            [false] = Properties.Resources.eyes_closed,
+            [true] = new(Path.Combine("resources", "eyes-outlined-open.ico")),
+            [false] = new(Path.Combine("resources", "eyes-outlined-closed.ico")),
         };
 
         private bool Active { get; set; }
@@ -42,10 +41,24 @@ public partial class MainForm : Form
             {
                 threadState |= EXECUTION_STATE.ES_SYSTEM_REQUIRED | EXECUTION_STATE.ES_DISPLAY_REQUIRED;
             }
-            PInvoke.SetThreadExecutionState(threadState);
+            SetThreadExecutionState(threadState);
         }
 
         public void Switch(MainForm mainForm) => SetActive(mainForm, !Active);
+
+        [DllImport("KERNEL32.dll", ExactSpelling = true)]
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        private static extern EXECUTION_STATE SetThreadExecutionState(EXECUTION_STATE esFlags);
+
+        [Flags]
+        private enum EXECUTION_STATE : uint
+        {
+            ES_AWAYMODE_REQUIRED = 0x00000040,
+            ES_CONTINUOUS = 0x80000000,
+            ES_DISPLAY_REQUIRED = 0x00000002,
+            ES_SYSTEM_REQUIRED = 0x00000001,
+            ES_USER_PRESENT = 0x00000004,
+        }
     }
 
     private void TrayIconActive_Click(object sender, EventArgs e) => _appState.Switch(this);
