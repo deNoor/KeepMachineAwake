@@ -4,11 +4,13 @@ namespace KeepMachineAwakeFw;
 
 public partial class MainForm : Form
 {
+    private readonly Settings _settings;
     private readonly AppState _appState;
 
-    public MainForm()
+    public MainForm(Settings settings)
     {
         InitializeComponent();
+        _settings = settings;
         _appState = new();
     }
 
@@ -17,7 +19,7 @@ public partial class MainForm : Form
     private void MainForm_Load(object sender, EventArgs e)
     {
         Hide();
-        _appState.SetActive(this, true);
+        _appState.SetActive(this, _settings.Active);
     }
 
     private class AppState

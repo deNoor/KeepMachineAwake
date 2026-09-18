@@ -12,6 +12,8 @@ Please remember that when the program is enabled, Windows will not automatically
 
 Does not consume CPU; only sets [ThreadExecutionState](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate).
 
+Use `--inactive` argument to start in disabled state. 
+
 ### Download
 
 Available from the [Releases](https://github.com/deNoor/KeepMachineAwake/releases/latest) page:
