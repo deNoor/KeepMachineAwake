@@ -1,7 +1,6 @@
 <Project>
   <PropertyGroup>
-    <Nullable>enable</Nullable>
-    <LangVersion>14</LangVersion>
+    <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
     <DebugType>none</DebugType>
